@@ -1,15 +1,5 @@
 # Simulation-Based Data Generation and Machine Learning Modeling using SimPy
 
-## Student Details
-
-**Name:** Vaibhav Gupta  
-**Roll Number:** 102316130  
-**Project:** Data Generation using Modelling and Simulation for Machine Learning  
-**Simulation Tool Used:** SimPy  
-**Repository Name:** simulation-ml-data-generation-simpy  
-
----
-
 ## Abstract
 
 This project presents a simulation-driven approach to data generation and machine learning modeling. A discrete-event simulation is developed using **SimPy** to model a service-based system. The synthetic data generated from the simulation is then used to train and evaluate multiple machine learning regression models for predicting system performance.
