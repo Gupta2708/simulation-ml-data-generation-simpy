@@ -1,87 +1,280 @@
-# Selection of Optimal Pre-trained Model for Text Summarization Using TOPSIS
+# Simulation-Based Data Generation and Machine Learning Modeling using SimPy
+
+## Student Details
+
+**Name:** Vaibhav Gupta  
+**Roll Number:** 102316130  
+**Project:** Data Generation using Modelling and Simulation for Machine Learning  
+**Simulation Tool Used:** SimPy  
+**Repository Name:** simulation-ml-data-generation-simpy  
+
+---
 
 ## Abstract
-The rapid development of transformer-based architectures has resulted in a wide range of pre-trained models for text summarization. Selecting an optimal model requires systematic evaluation across multiple performance criteria. This study employs the **Technique for Order Preference by Similarity to Ideal Solution (TOPSIS)**, a multi-criteria decision-making (MCDM) method, to rank and identify the most suitable pre-trained model for text summarization. The analysis is conducted in accordance with the assignment specification for roll numbers ending with **5**, which corresponds to the text summarization task.
+
+This project presents a simulation-driven approach to data generation and machine learning modeling. A discrete-event simulation is developed using **SimPy** to model a service-based system. The synthetic data generated from the simulation is then used to train and evaluate multiple machine learning regression models for predicting system performance.
+
+The project demonstrates how simulation and machine learning can be combined to generate useful datasets, analyze complex systems, compare different predictive models, and identify the best-performing model.
 
 ---
 
 ## 1. Introduction
-Text summarization aims to generate concise and coherent summaries while preserving the key information of the original text. Numerous transformer-based pre-trained models have been proposed, each exhibiting varying performance across different evaluation metrics. Traditional single-metric comparisons are insufficient for comprehensive evaluation. Therefore, this work adopts TOPSIS to integrate multiple criteria and objectively rank candidate models.
+
+In many real-world systems, collecting large amounts of actual operational data can be expensive, time-consuming, or difficult. Simulation provides a useful alternative by allowing us to model a system and generate synthetic data under different parameter settings.
+
+In this project, a service-based system is simulated using **SimPy**, a discrete-event simulation library in Python. Random input parameters are passed to the simulator, and the resulting system performance values are recorded. The generated dataset is then used to train different machine learning regression models.
 
 ---
 
-## 2. Models Considered
-The following pre-trained models were selected for evaluation due to their widespread use and relevance in abstractive text summarization:
+## 2. Simulation Framework
 
-- `facebook/bart-large-cnn`
-- `ARTeLab/it5-summarization-fanpage-64`
-- `google/pegasus-xsum`
-- `pszemraj/led-large-book-summary`
+### SimPy
 
----
+**SimPy** is a Python-based discrete-event simulation library. It is used to model systems where events occur over time, such as:
 
-## 3. Evaluation Criteria
-Model performance was assessed using five criteria, including both beneficial and non-beneficial attributes:
+- Queuing systems
+- Service centers
+- Manufacturing systems
+- Computer networks
+- Resource allocation systems
 
-| Criterion | Description | Nature |
-|---------|-------------|--------|
-| ROUGE-1 | Unigram overlap between generated and reference summaries | Beneficial |
-| ROUGE-2 | Bigram overlap | Beneficial |
-| ROUGE-L | Longest common subsequence-based score | Beneficial |
-| Loss | Model loss value | Non-beneficial |
-| Generation Length | Average length of generated summaries | Non-beneficial |
+In this project, SimPy is used to simulate a service process where incoming requests arrive at a certain rate and are processed based on a service rate.
 
 ---
 
-## 4. Weight Assignment and Impact Direction
-The relative importance of each criterion was defined through a weighted scheme, ensuring balanced consideration of quality and efficiency metrics.
+## 3. Project Objective
 
-Weights = [0.25, 0.25, 0.20, 0.15, 0.15]
-Impacts = [+1, +1, +1, -1, -1]
+The main objectives of this project are:
 
-## 5. Methodology
-
-This study employs the **Technique for Order Preference by Similarity to Ideal Solution (TOPSIS)** to rank pre-trained text summarization models based on multiple evaluation criteria. TOPSIS is a widely used multi-criteria decision-making (MCDM) approach that selects alternatives closest to the ideal solution and farthest from the negative ideal solution.
-
-## 5.1 Decision Matrix Construction
-A decision matrix was constructed using quantitative evaluation metrics (ROUGE-1, ROUGE-2, ROUGE-L, Loss, and Generation Length) obtained for each pre-trained model.
-
-### 5.2 Normalization
-Since the evaluation metrics have different units and scales, vector normalization was applied to transform the decision matrix into a normalized form, ensuring comparability across criteria.
-
-### 5.3 Weight Assignment
-Each criterion was assigned a weight reflecting its relative importance. ROUGE metrics were given higher weights as they directly represent summarization quality, while loss and generation length were assigned comparatively lower weights.
-
-### 5.4 Ideal Best and Ideal Worst Solutions
-- **Ideal Best Solution**: Consists of the maximum values for beneficial criteria and minimum values for non-beneficial criteria.
-- **Ideal Worst Solution**: Consists of the minimum values for beneficial criteria and maximum values for non-beneficial criteria.
-
-### 5.5 Distance Measures
-The Euclidean distance of each model from the ideal best and ideal worst solutions was calculated.
-
-### 5.6 TOPSIS Score and Ranking
-The TOPSIS closeness coefficient was computed for each model. Models were ranked in descending order of their TOPSIS scores, with a higher score indicating better overall performance.
+- To select and explore a relevant simulation library
+- To build a simulation model using SimPy
+- To identify important system parameters and their bounds
+- To generate random combinations of simulation parameters
+- To run 1000 simulations
+- To record the output values generated by the simulator
+- To train and compare multiple machine learning regression models
+- To evaluate the models using standard performance metrics
+- To identify the best-performing machine learning model
 
 ---
 
-## 6. Results
+## 4. System Model Description
 
-The TOPSIS analysis produced the following ranking of pre-trained text summarization models:
+The simulated system represents a simple service-based process.
 
-| Rank | Model | TOPSIS Score |
-|-----:|------|--------------|
-| 1 | facebook/bart-large-cnn | **0.7903** |
-| 2 | ARTeLab/it5-summarization-fanpage-64 | 0.7038 |
-| 3 | google/pegasus-xsum | 0.3880 |
-| 4 | pszemraj/led-large-book-summary | 0.1545 |
+In this system:
 
-### 6.1 Interpretation of Results
-The model **facebook/bart-large-cnn** achieved the highest TOPSIS score, indicating that it is closest to the ideal solution when considering all evaluation criteria collectively. Although some models perform well on specific metrics, their overall performance is lower when assessed using a multi-criteria framework.
+- Requests arrive at a defined arrival rate
+- Each request requires service
+- The service time depends on the service rate
+- The system processes incoming requests over a fixed simulation duration
+- The average service time is recorded as the output
 
-### 6.2 Key Observation
-The results highlight the importance of multi-criteria evaluation in model selection, as reliance on a single metric may not accurately reflect overall performance.
+This type of simulation is useful for understanding service systems, queue behavior, and performance under different system configurations.
 
 ---
 
-## 7. Final Outcome
-Based on the TOPSIS-based ranking, **facebook/bart-large-cnn** is identified as the most suitable pre-trained model for text summarization under the defined evaluation criteria and weights.
+## 5. Parameters Used
+
+The simulation uses two main input parameters.
+
+| Parameter | Description | Lower Bound | Upper Bound |
+|----------|-------------|-------------|-------------|
+| Arrival Rate | Number of incoming requests per unit time | 1 | 10 |
+| Service Rate | Processing speed of the system | 5 | 20 |
+
+The output variable generated by the simulation is:
+
+| Output Variable | Description |
+|----------------|-------------|
+| AvgServiceTime | Average time taken to process service requests |
+
+---
+
+## 6. Data Generation Process
+
+The data generation process follows these steps:
+
+1. Random values of arrival rate and service rate are generated.
+2. These values are passed as input parameters to the SimPy simulator.
+3. A new simulation environment is created for each run.
+4. The service process is simulated for a fixed duration.
+5. The average service time is calculated and recorded.
+6. The process is repeated for 1000 simulation runs.
+7. The final dataset is used for machine learning model training.
+
+---
+
+## 7. Dataset Details
+
+Total number of simulations performed:
+
+```text
+1000
+```
+
+Input features:
+
+```text
+ArrivalRate
+ServiceRate
+```
+
+Target variable:
+
+```text
+AvgServiceTime
+```
+
+The generated dataset maps different system parameter combinations to their corresponding simulated performance values.
+
+---
+
+## 8. Machine Learning Models Implemented
+
+The following machine learning regression models were trained and evaluated:
+
+- Linear Regression
+- K-Nearest Neighbors Regressor
+- Support Vector Regressor
+- Decision Tree Regressor
+- Random Forest Regressor
+- Gradient Boosting Regressor
+
+These models were selected to compare both simple and advanced regression techniques.
+
+---
+
+## 9. Evaluation Metrics
+
+The models were evaluated using the following metrics:
+
+| Metric | Description |
+|-------|-------------|
+| RMSE | Root Mean Squared Error. Lower value indicates better performance. |
+| MAE | Mean Absolute Error. Lower value indicates better performance. |
+| R² Score | Measures how well the model explains variance in the data. Higher value indicates better performance. |
+
+---
+
+## 10. Results
+
+The comparison table of machine learning models is shown below:
+
+| Model | RMSE | MAE | R² Score |
+|------|------|-----|----------|
+| Linear Regression | 0.02065 | 0.01528 | 0.71395 |
+| KNN Regressor | 0.01806 | 0.01210 | 0.78110 |
+| Support Vector Regressor | 0.06189 | 0.05762 | -1.56953 |
+| Decision Tree Regressor | 0.02392 | 0.01625 | 0.61627 |
+| Random Forest Regressor | 0.01798 | 0.01199 | 0.78317 |
+| Gradient Boosting Regressor | 0.01698 | 0.01148 | 0.80648 |
+
+---
+
+## 11. Result Analysis
+
+From the results, it can be observed that:
+
+- Support Vector Regressor performed poorly on this dataset.
+- Decision Tree Regressor showed moderate performance.
+- Random Forest and Gradient Boosting performed better than simple models.
+- Gradient Boosting Regressor achieved the lowest RMSE and MAE.
+- Gradient Boosting Regressor also achieved the highest R² score.
+
+This shows that ensemble-based models are better suited for capturing the relationship between simulation parameters and system performance.
+
+---
+
+## 12. Visualization
+
+A comparative RMSE graph was generated to visualize the performance of all regression models.
+
+Lower RMSE values indicate better model accuracy.
+
+The visualization shows that **Gradient Boosting Regressor** gives the best performance among all tested models.
+
+---
+
+## 13. Best Performing Model
+
+The best-performing model is:
+
+```text
+Gradient Boosting Regressor
+```
+
+Performance:
+
+```text
+RMSE: 0.01698
+MAE: 0.01148
+R² Score: 0.80648
+```
+
+Gradient Boosting Regressor performed the best because it achieved the lowest error values and the highest R² score.
+
+---
+
+## 14. Installation
+
+Install the required Python libraries using:
+
+```bash
+pip install simpy numpy pandas scikit-learn matplotlib
+```
+
+---
+
+## 15. How to Run
+
+Open the notebook in Google Colab or Jupyter Notebook.
+
+Run all cells in sequence:
+
+1. Import required libraries
+2. Define the SimPy simulation model
+3. Generate 1000 simulation records
+4. Create the dataset
+5. Train machine learning models
+6. Evaluate model performance
+7. Generate result table and graph
+
+---
+
+## 16. Project Files
+
+```text
+simulation-ml-data-generation-simpy/
+│
+├── Simulation_ML_Data_Generation_SimPy.ipynb
+├── README.md
+├── generated_simulation_data.csv
+├── model_comparison_results.csv
+└── rmse_comparison_graph.png
+```
+
+---
+
+## 17. Conclusion
+
+This project successfully demonstrates data generation using modelling and simulation for machine learning.
+
+A service-based system was simulated using SimPy, and 1000 simulation records were generated by varying important input parameters. The generated data was then used to train and evaluate multiple regression models.
+
+Among all the models tested, **Gradient Boosting Regressor** performed the best with the lowest RMSE and MAE and the highest R² score.
+
+This proves that simulation-generated data can be effectively used for machine learning model development and performance prediction.
+
+---
+
+## Author
+
+**Vaibhav Gupta**  
+**Roll Number:** 102316130  
+
+---
+
+## License
+
+This project is intended for academic and educational use.
